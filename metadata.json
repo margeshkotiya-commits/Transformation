@@ -1,0 +1,5 @@
+{
+  "name": "IGCSE GeoTrans Tutor",
+  "description": "An interactive AI tutor for learning geometric transformations (Translation, Reflection, Rotation, Enlargement) with real-time visualization and explanations.",
+  "requestFramePermissions": []
+}
