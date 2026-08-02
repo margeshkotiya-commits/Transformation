@@ -19,10 +19,22 @@ const TransformationControls: React.FC<Props> = ({
     points, setPoints, params, setParams, onSimulate, isLoading, 
     practiceMode, setPracticeMode
 }) => {
-  
-  const handlePointChange = (id: string, field: 'x' | 'y', value: string) => {
+  const [activeInput, setActiveInput] = useState<{id: string, value: string} | null>(null);
+
+  const getInputValue = (id: string, realValue: number) => {
+    return activeInput?.id === id ? activeInput.value : realValue;
+  };
+
+  const handleInputChange = (id: string, value: string, setter: (val: number) => void) => {
+    setActiveInput({ id, value });
     const numVal = parseFloat(value);
-    setPoints(points.map(p => p.id === id ? { ...p, [field]: isNaN(numVal) ? 0 : numVal } : p));
+    setter(isNaN(numVal) ? 0 : numVal);
+  };
+
+  const handlePointChange = (id: string, field: 'x' | 'y', value: string) => {
+    handleInputChange(`point-${id}-${field}`, value, (numVal) => {
+      setPoints(points.map(p => p.id === id ? { ...p, [field]: numVal } : p));
+    });
   };
 
   const addPoint = () => {
@@ -117,11 +129,11 @@ const TransformationControls: React.FC<Props> = ({
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs text-slate-500 mb-1">Vector X</label>
-                    <input type="number" value={params.vectorX} onChange={e => setParams({...params, vectorX: parseFloat(e.target.value)})} className="w-full p-2 border rounded" />
+                    <input type="text" value={getInputValue('vectorX', params.vectorX || 0)} onChange={e => handleInputChange('vectorX', e.target.value, val => setParams({...params, vectorX: val}))} onBlur={() => setActiveInput(null)} className="w-full p-2 border rounded" />
                   </div>
                   <div>
                     <label className="block text-xs text-slate-500 mb-1">Vector Y</label>
-                    <input type="number" value={params.vectorY} onChange={e => setParams({...params, vectorY: parseFloat(e.target.value)})} className="w-full p-2 border rounded" />
+                    <input type="text" value={getInputValue('vectorY', params.vectorY || 0)} onChange={e => handleInputChange('vectorY', e.target.value, val => setParams({...params, vectorY: val}))} onBlur={() => setActiveInput(null)} className="w-full p-2 border rounded" />
                   </div>
                 </div>
               )}
@@ -146,7 +158,7 @@ const TransformationControls: React.FC<Props> = ({
                   {(params.reflectionLine === 'x=k' || params.reflectionLine === 'y=k') && (
                       <div>
                         <label className="block text-xs text-slate-500 mb-1">Constant k</label>
-                        <input type="number" value={params.lineConstant} onChange={e => setParams({...params, lineConstant: parseFloat(e.target.value)})} className="w-full p-2 border rounded" />
+                        <input type="text" value={getInputValue('lineConstant', params.lineConstant || 0)} onChange={e => handleInputChange('lineConstant', e.target.value, val => setParams({...params, lineConstant: val}))} onBlur={() => setActiveInput(null)} className="w-full p-2 border rounded" />
                       </div>
                   )}
                 </div>
@@ -182,11 +194,11 @@ const TransformationControls: React.FC<Props> = ({
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs text-slate-500 mb-1">Center X</label>
-                      <input type="number" value={params.centerX} onChange={e => setParams({...params, centerX: parseFloat(e.target.value)})} className="w-full p-2 border rounded" />
+                      <input type="text" value={getInputValue('rotCenterX', params.centerX || 0)} onChange={e => handleInputChange('rotCenterX', e.target.value, val => setParams({...params, centerX: val}))} onBlur={() => setActiveInput(null)} className="w-full p-2 border rounded" />
                     </div>
                     <div>
                       <label className="block text-xs text-slate-500 mb-1">Center Y</label>
-                      <input type="number" value={params.centerY} onChange={e => setParams({...params, centerY: parseFloat(e.target.value)})} className="w-full p-2 border rounded" />
+                      <input type="text" value={getInputValue('rotCenterY', params.centerY || 0)} onChange={e => handleInputChange('rotCenterY', e.target.value, val => setParams({...params, centerY: val}))} onBlur={() => setActiveInput(null)} className="w-full p-2 border rounded" />
                     </div>
                   </div>
                 </div>
@@ -196,16 +208,16 @@ const TransformationControls: React.FC<Props> = ({
                 <div className="space-y-3">
                   <div>
                       <label className="block text-xs text-slate-500 mb-1">Scale Factor</label>
-                      <input type="number" step="0.5" value={params.scaleFactor} onChange={e => setParams({...params, scaleFactor: parseFloat(e.target.value)})} className="w-full p-2 border rounded" />
+                      <input type="text" value={getInputValue('scaleFactor', params.scaleFactor || 0)} onChange={e => handleInputChange('scaleFactor', e.target.value, val => setParams({...params, scaleFactor: val}))} onBlur={() => setActiveInput(null)} className="w-full p-2 border rounded" />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs text-slate-500 mb-1">Center X</label>
-                      <input type="number" value={params.centerX} onChange={e => setParams({...params, centerX: parseFloat(e.target.value)})} className="w-full p-2 border rounded" />
+                      <input type="text" value={getInputValue('enlCenterX', params.centerX || 0)} onChange={e => handleInputChange('enlCenterX', e.target.value, val => setParams({...params, centerX: val}))} onBlur={() => setActiveInput(null)} className="w-full p-2 border rounded" />
                     </div>
                     <div>
                       <label className="block text-xs text-slate-500 mb-1">Center Y</label>
-                      <input type="number" value={params.centerY} onChange={e => setParams({...params, centerY: parseFloat(e.target.value)})} className="w-full p-2 border rounded" />
+                      <input type="text" value={getInputValue('enlCenterY', params.centerY || 0)} onChange={e => handleInputChange('enlCenterY', e.target.value, val => setParams({...params, centerY: val}))} onBlur={() => setActiveInput(null)} className="w-full p-2 border rounded" />
                     </div>
                   </div>
                 </div>
@@ -223,16 +235,18 @@ const TransformationControls: React.FC<Props> = ({
                     <div key={p.id} className="flex items-center gap-2">
                     <span className="w-6 font-bold text-slate-500">{p.label}</span>
                     <input 
-                        type="number" 
-                        value={p.x} 
+                        type="text" 
+                        value={getInputValue(`point-${p.id}-x`, p.x)} 
                         onChange={(e) => handlePointChange(p.id, 'x', e.target.value)} 
+                        onBlur={() => setActiveInput(null)}
                         className="w-16 p-2 border rounded text-center text-sm" 
                         placeholder="x"
                     />
                     <input 
-                        type="number" 
-                        value={p.y} 
+                        type="text" 
+                        value={getInputValue(`point-${p.id}-y`, p.y)} 
                         onChange={(e) => handlePointChange(p.id, 'y', e.target.value)} 
+                        onBlur={() => setActiveInput(null)}
                         className="w-16 p-2 border rounded text-center text-sm" 
                         placeholder="y"
                     />
@@ -288,7 +302,7 @@ const TransformationControls: React.FC<Props> = ({
                           <div className="flex gap-2 items-start">
                               <div className="flex-1">
                                   <input 
-                                    type="number" 
+                                    type="text" 
                                     placeholder="x'"
                                     className={`w-full p-2 text-sm border rounded ${feedbackX ? 'border-red-300 bg-red-50' : 'border-slate-300'}`}
                                     onChange={(e) => handlePracticeInput(p.id, 'x', e.target.value)}
@@ -297,7 +311,7 @@ const TransformationControls: React.FC<Props> = ({
                               </div>
                               <div className="flex-1">
                                   <input 
-                                    type="number" 
+                                    type="text" 
                                     placeholder="y'"
                                     className={`w-full p-2 text-sm border rounded ${feedbackY ? 'border-red-300 bg-red-50' : 'border-slate-300'}`}
                                     onChange={(e) => handlePracticeInput(p.id, 'y', e.target.value)}

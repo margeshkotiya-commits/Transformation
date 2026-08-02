@@ -316,11 +316,6 @@ const App: React.FC = () => {
       {/* Header */}
       <header className="bg-white border-b border-slate-200 shrink-0 z-30 shadow-sm h-14 flex items-center justify-between px-4">
             <div className="flex items-center gap-2">
-                <img 
-                    src="https://i.postimg.cc/vmPQhdZC/SEZ_1_(1).png" 
-                    alt="GeoTutor Logo" 
-                    className="h-10 w-auto object-contain" 
-                />
                 <h1 className="text-lg font-bold text-slate-900 tracking-tight">GeoTutor</h1>
             </div>
             

@@ -28,15 +28,6 @@ const IntroScreen: React.FC<IntroScreenProps> = ({ onStart }) => {
       
       <div className={`relative z-10 flex flex-col items-center text-center max-w-3xl px-6 transition-all duration-1000 ease-out transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
         
-        {/* Logo Container */}
-        <div className="mb-10 bg-white/10 p-6 rounded-3xl backdrop-blur-md border border-white/10 shadow-2xl">
-            <img 
-                src="https://i.postimg.cc/vmPQhdZC/SEZ_1_(1).png" 
-                alt="Shreeji Education Zone" 
-                className="h-28 w-auto object-contain drop-shadow-md" 
-            />
-        </div>
-
         {/* Title */}
         <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4 tracking-tight leading-tight drop-shadow-lg">
           Learn Transformations <span className="text-[#FFD700]">Visually</span>
